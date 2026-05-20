@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India TR Intelligence System | WorldatWork</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--waw-navy:#0a1628;--waw-blue:#1155a5;--waw-sky:#4da6e8;--waw-teal:#00b4b4;--waw-gold:#e8a820;--waw-light:#f0f5fc;--waw-border:#d0dced;--text:#0d1b2e;--text-mid:#4a5568;--text-dim:#8a9ab5;--card:#ffffff;--bg:#f4f7fb}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.hero{background:var(--waw-navy);position:relative;overflow:hidden}
+.hero-stripe{height:5px;background:linear-gradient(90deg,var(--waw-blue) 0%,var(--waw-sky) 50%,var(--waw-teal) 100%)}
+.hero-inner{max-width:900px;margin:0 auto;padding:52px 32px 48px;position:relative;z-index:2}
+.hero::before{content:'';position:absolute;right:-120px;top:-120px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(77,166,232,0.08) 0%,transparent 65%)}
+.waw-logo{display:flex;align-items:center;gap:10px;margin-bottom:30px}
+.logo-box{width:36px;height:36px;background:var(--waw-blue);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:white}
+.waw-logo-text{font-weight:600;font-size:15px;color:white}
+.waw-logo-sub{font-size:11px;color:var(--waw-sky);font-weight:400}
+.hero-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--waw-sky);margin-bottom:14px}
+.hero h1{font-family:'EB Garamond',serif;font-size:clamp(30px,5vw,50px);font-weight:500;color:white;line-height:1.15;margin-bottom:14px}
+.hero h1 em{font-style:italic;color:var(--waw-sky)}
+.hero-sub{font-size:14px;color:rgba(255,255,255,0.55);max-width:560px;font-weight:300;line-height:1.75}
+.hero-note{margin-top:24px;padding:14px 18px;background:rgba(255,255,255,0.05);border-left:2px solid var(--waw-gold);border-radius:0 6px 6px 0;font-size:12.5px;color:rgba(255,255,255,0.5);line-height:1.65;max-width:600px;font-style:italic}
+.hero-meta{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap}
+.hero-meta-item{font-family:'DM Mono',monospace;font-size:11px;color:rgba(255,255,255,0.35)}
+.hero-meta-item span{color:var(--waw-gold);margin-right:6px}
+.nav{background:white;border-bottom:2px solid var(--waw-border);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(10,22,40,0.06)}
+.nav-inner{max-width:900px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.tab{padding:14px 20px;font-size:12.5px;font-weight:500;color:var(--text-dim);cursor:pointer;border:none;border-bottom:3px solid transparent;background:none;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:all 0.2s}
+.tab:hover{color:var(--waw-blue)}
+.tab.active{color:var(--waw-blue);border-bottom-color:var(--waw-blue);font-weight:600}
+.content{max-width:900px;margin:0 auto;padding:36px 24px 80px}
+.section{display:none}
+.section.active{display:block}
+.card{background:var(--card);border:1px solid var(--waw-border);border-radius:10px;padding:26px 28px;margin-bottom:18px;box-shadow:0 1px 4px rgba(10,22,40,0.04)}
+.card-title{font-family:'EB Garamond',serif;font-size:20px;font-weight:600;color:var(--waw-navy);margin-bottom:14px;padding-bottom:12px;border-bottom:2px solid var(--waw-blue);display:inline-block}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:22px}
+.stat-box{background:var(--waw-navy);border-radius:8px;padding:18px 16px;text-align:center}
+.stat-num{font-family:'EB Garamond',serif;font-size:30px;font-weight:600;color:var(--waw-sky);line-height:1;margin-bottom:6px}
+.stat-label{font-size:11px;color:rgba(255,255,255,0.5);line-height:1.4}
+.story-arc{display:flex;flex-direction:column;gap:0;margin:20px 0}
+.arc-step{display:flex;gap:20px;position:relative}
+.arc-step:not(:last-child)::after{content:'';position:absolute;left:19px;top:44px;bottom:-20px;width:2px;background:linear-gradient(180deg,var(--waw-blue) 0%,var(--waw-border) 100%)}
+.arc-num{width:40px;height:40px;border-radius:50%;background:var(--waw-navy);color:var(--waw-sky);font-family:'EB Garamond',serif;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1}
+.arc-body{padding:8px 0 28px;flex:1}
+.arc-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px}
+.arc-desc{font-size:13.5px;color:var(--text-mid);line-height:1.7}
+.output-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.output-card{background:var(--waw-light);border:1px solid var(--waw-border);border-radius:8px;padding:16px 18px;border-top:3px solid var(--waw-blue)}
+.output-card-icon{font-size:22px;margin-bottom:8px}
+.output-card-title{font-size:13px;font-weight:600;color:var(--waw-navy);margin-bottom:4px}
+.output-card-desc{font-size:12px;color:var(--text-mid);line-height:1.55}
+.stage-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.stage-btn{flex:1;min-width:58px;max-width:78px;padding:10px 6px 8px;border:1.5px solid var(--waw-border);border-radius:8px;background:white;cursor:pointer;text-align:center;transition:all 0.18s;user-select:none}
+.stage-btn:hover{border-color:var(--waw-blue);background:var(--waw-light)}
+.stage-btn.active{background:var(--waw-navy);border-color:var(--waw-navy)}
+.stage-btn .si{font-size:18px;line-height:1;margin-bottom:4px}
+.stage-btn .sl{font-size:10px;font-weight:500;color:var(--text-dim);font-family:'DM Mono',monospace}
+.stage-btn.active .sl{color:var(--waw-sky)}
+.agent-card{background:white;border:1.5px solid var(--waw-border);border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(10,22,40,0.06)}
+.agent-top{padding:20px 24px 16px;border-bottom:1px solid var(--waw-border);background:var(--waw-navy)}
+.agent-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;padding:3px 10px;border-radius:20px;margin-bottom:8px;letter-spacing:0.5px}
+.agent-top h2{font-size:17px;font-weight:600;color:white;margin-bottom:6px}
+.agent-analogy{font-size:13px;color:rgba(255,255,255,0.5);font-style:italic;line-height:1.6}
+.agent-body{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:540px){.agent-body{grid-template-columns:1fr}}
+.agent-col{padding:18px 22px}
+.agent-col:first-child{border-right:1px solid var(--waw-border)}
+@media(max-width:540px){.agent-col:first-child{border-right:none;border-bottom:1px solid var(--waw-border)}}
+.agent-col h3{font-size:10px;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;font-family:'DM Mono',monospace}
+.afact{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}
+.adot{width:6px;height:6px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.atext{font-size:13px;color:var(--text-mid);line-height:1.55}
+.atext strong{color:var(--text);font-weight:600}
+.flow-bar{display:flex;align-items:center;padding:12px 22px;border-top:1px solid var(--waw-border);overflow-x:auto;gap:4px;background:var(--bg)}
+.fn{flex-shrink:0;font-size:11px;font-weight:500;padding:4px 10px;border-radius:5px;white-space:nowrap;font-family:'DM Mono',monospace}
+.fa{flex-shrink:0;font-size:11px;color:var(--text-dim);padding:0 2px}
+.agent-nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.anav-btn{padding:8px 18px;font-size:12.5px;font-weight:500;border:1.5px solid var(--waw-border);border-radius:6px;background:white;color:var(--text-mid);cursor:pointer;transition:all 0.15s;font-family:'DM Sans',sans-serif}
+.anav-btn:hover:not(:disabled){background:var(--waw-navy);color:white;border-color:var(--waw-navy)}
+.anav-btn:disabled{opacity:0.3;cursor:default}
+.anav-count{font-size:12px;color:var(--text-dim);font-family:'DM Mono',monospace}
+.industry-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.ind-tab{padding:8px 16px;font-size:12.5px;font-weight:500;border:1.5px solid var(--waw-border);border-radius:6px;background:white;color:var(--text-mid);cursor:pointer;transition:all 0.15s;font-family:'DM Sans',sans-serif}
+.ind-tab:hover{border-color:var(--waw-blue);color:var(--waw-blue)}
+.ind-tab.active{background:var(--waw-navy);color:white;border-color:var(--waw-navy)}
+.industry-panel{display:none}
+.industry-panel.active{display:block}
+.ind-hero{background:var(--waw-navy);border-radius:10px;padding:24px 26px;margin-bottom:16px;display:grid;grid-template-columns:1fr auto;align-items:start;gap:20px}
+@media(max-width:600px){.ind-hero{grid-template-columns:1fr}}
+.ind-hero-left .ind-icon{font-size:28px;margin-bottom:8px}
+.ind-hero-left h2{font-family:'EB Garamond',serif;font-size:22px;font-weight:600;color:white;margin-bottom:6px}
+.ind-hero-left p{font-size:12.5px;color:rgba(255,255,255,0.5);max-width:400px;line-height:1.6}
+.ind-stat-row{display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+@media(max-width:600px){.ind-stat-row{flex-direction:row;align-items:flex-start}}
+.ind-stat{text-align:right;min-width:90px}
+.ind-stat-num{font-family:'EB Garamond',serif;font-size:24px;font-weight:600;color:var(--waw-sky);line-height:1;margin-bottom:3px}
+.ind-stat-label{font-size:10px;color:rgba(255,255,255,0.4);font-family:'DM Mono',monospace;letter-spacing:0.3px;line-height:1.3}
+.ind-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;align-items:stretch}
+@media(max-width:580px){.ind-grid{grid-template-columns:1fr}}
+.ind-block{background:white;border:1px solid var(--waw-border);border-radius:8px;padding:18px 20px;display:flex;flex-direction:column}
+.ind-block-title{font-size:11px;font-weight:600;color:var(--waw-blue);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px;font-family:'DM Mono',monospace;display:flex;align-items:center;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--waw-border);flex-shrink:0}
+.ind-block-title::before{content:'';width:10px;height:2px;background:var(--waw-blue);display:inline-block;flex-shrink:0}
+.ind-list{list-style:none;flex:1}
+.ind-list li{font-size:13px;color:var(--text-mid);padding:7px 0;border-bottom:1px solid var(--waw-border);display:flex;gap:8px;line-height:1.55;align-items:flex-start}
+.ind-list li:last-child{border-bottom:none}
+.ind-list li::before{content:'+';color:var(--waw-blue);font-size:12px;flex-shrink:0;margin-top:2px;opacity:0.7;font-weight:700}
+.ind-list li strong{color:var(--text);font-weight:600}
+.opportunity-box{background:linear-gradient(135deg,var(--waw-navy) 0%,#162d52 100%);border-radius:8px;padding:20px 22px;margin-top:14px}
+.opportunity-box .ind-block-title{color:var(--waw-gold);font-size:11px;letter-spacing:1.2px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.opportunity-box .ind-block-title::before{background:var(--waw-gold)}
+.opportunity-box .ind-list li{border-color:rgba(255,255,255,0.08);color:rgba(255,255,255,0.65);font-size:13px;padding:8px 0;line-height:1.6}
+.opportunity-box .ind-list li::before{color:var(--waw-gold);margin-top:2px}
+.opportunity-box .ind-list li strong{color:white;font-weight:600}
+.pill{display:inline-block;font-size:11px;padding:3px 9px;border-radius:3px;font-weight:500;margin:2px}
+.pill-blue{background:#dbeafe;color:#1e40af}
+.pill-teal{background:#d1fae5;color:#065f46}
+.pill-gold{background:#fef3c7;color:#92400e}
+.pill-red{background:#fee2e2;color:#991b1b}
+.principle-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:560px){.principle-grid{grid-template-columns:1fr}}
+.arch-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:20px}
+@media(max-width:640px){.arch-grid{grid-template-columns:1fr}}
+.principle-box{border:1px solid var(--waw-border);border-radius:8px;padding:18px 20px;background:white}
+.principle-box.dark{background:var(--waw-navy);border-color:transparent}
+.principle-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--waw-blue);margin-bottom:10px;font-weight:600}
+.principle-box.dark .principle-label{color:var(--waw-gold)}
+.principle-text{font-size:13px;color:var(--text-mid);line-height:1.7}
+.principle-box.dark .principle-text{color:rgba(255,255,255,0.6)}
+.kp{list-style:none}
+.kp li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--waw-border);font-size:13.5px;color:var(--text-mid);line-height:1.6}
+.kp li:last-child{border-bottom:none}
+.kp li::before{content:'+';color:var(--waw-blue);flex-shrink:0;margin-top:1px;font-weight:700}
+.kp li strong{color:var(--text);font-weight:600}
+.footer-stripe{height:3px;background:linear-gradient(90deg,var(--waw-blue) 0%,var(--waw-sky) 50%,var(--waw-teal) 100%)}
+.footer{background:var(--waw-navy);color:rgba(255,255,255,0.3);text-align:center;padding:20px;font-size:11px;font-family:'DM Mono',monospace;letter-spacing:0.5px}
+</style>
+</head>
+<body>
+<div class="hero">
+<div class="hero-stripe"></div>
+<div class="hero-inner">
+<div class="waw-logo">
+<div class="logo-box">W</div>
+<div><div class="waw-logo-text">WorldatWork</div><div class="waw-logo-sub">Total Rewards Association</div></div>
+</div>
+<div class="hero-tag">India Market Intelligence Initiative</div>
+<h1>Total Rewards<br><em>Intelligence System</em><br>for India and APAC</h1>
+<p class="hero-sub">A research architecture concept and secondary market analysis exploring how a systematic TR intelligence function could be built for India, and what the landscape looks like across five priority sectors today.</p>
+<div class="hero-note">This document represents secondary research compiled as preparatory work to understand WorldatWork India's market context, alongside a conceptual framework for how TR intelligence could be built systematically. Sources are cited throughout. This is a starting point, not a finished system.</div>
+<div class="hero-meta">
+<div class="hero-meta-item"><span>◆</span>Prepared by Sathiya Narayanan</div>
+<div class="hero-meta-item"><span>◆</span>May 2026</div>
+<div class="hero-meta-item"><span>◆</span>Secondary Research Compilation</div>
+</div>
+</div>
+</div>
+
+<div class="nav">
+<div class="nav-inner">
+<button class="tab active" onclick="showSection('story')">The Story</button>
+<button class="tab" onclick="showSection('pipeline')">Intelligence Pipeline</button>
+<button class="tab" onclick="showSection('report')">India Sector Research</button>
+<button class="tab" onclick="showSection('outputs')">Research Architecture</button>
+<button class="tab" onclick="showSection('governance')">AI and Data Principles</button>
+</div>
+</div>
+
+<div class="content">
+
+<div id="story" class="section active">
+<div class="stat-grid">
+<div class="stat-box"><div class="stat-num">9%</div><div class="stat-label">Projected India salary growth 2026 (Aon)</div></div>
+<div class="stat-box"><div class="stat-num">16.4%</div><div class="stat-label">India overall attrition 2025 (EY)</div></div>
+<div class="stat-box"><div class="stat-num">87%</div><div class="stat-label">Indian enterprises using AI (NASSCOM 2024)</div></div>
+<div class="stat-box"><div class="stat-num">60%</div><div class="stat-label">Growth in TR-focused roles since 2018 (Revelio Labs)</div></div>
+</div>
+
+<div class="card">
+<div class="card-title">The Research Gap This Is Trying to Close</div>
+<p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:14px;">India's Total Rewards landscape is shifting faster than the research infrastructure that documents it. Skills-based pay, AI-integrated compensation benchmarking, pay transparency regulation, and a generational workforce transition are all happening simultaneously. Yet most available research on these shifts is either global in scope and thin on India specifics, or India-focused but narrow in its sector coverage.</p>
+<p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:14px;">WorldatWork is uniquely positioned to close this gap. Its 70-year legacy in Total Rewards research, its India presence since 2021, and its growing member community across Indian MNCs and global capability centres give it access and credibility that no standalone research firm or consulting house can replicate.</p>
+<p style="font-size:14px;color:var(--text-mid);line-height:1.8;">The question is not whether to build an India TR research function. The question is how to build one that is systematic, AI-augmented, commercially connected, and sustainable on a lean team. This document explores one way that could look.</p>
+</div>
+
+<div class="card">
+<div class="card-title">The Narrative Arc</div>
+<p style="font-size:13.5px;color:var(--text-mid);line-height:1.7;margin-bottom:20px;">A TR intelligence function is not a project. It is a continuous system that learns over time. The arc below describes how it builds from a standing start to a self-sustaining intelligence engine over roughly three years.</p>
+<div class="story-arc">
+<div class="arc-step"><div class="arc-num">1</div><div class="arc-body"><div class="arc-title">Listen before publishing</div><div class="arc-desc">The first phase is entirely about building the baseline. Mapping what is already known about India TR across sectors. Auditing existing research assets. Understanding where the knowledge gaps are sharpest and where the opportunity is highest. No outputs are published in this phase. The goal is a research inventory and a prioritised gap map.</div></div></div>
+<div class="arc-step"><div class="arc-num">2</div><div class="arc-body"><div class="arc-title">Build the intelligence infrastructure</div><div class="arc-desc">The second phase builds the systems that make research repeatable rather than one-off. A monitoring pipeline that watches India's TR landscape continuously. A classification framework that maps signals to the WorldatWork Total Rewards Model. A longitudinal archive that accumulates data across waves so trends become visible over time rather than just at a single point.</div></div></div>
+<div class="arc-step"><div class="arc-num">3</div><div class="arc-body"><div class="arc-title">Produce India-specific insights at scale</div><div class="arc-desc">With infrastructure in place, the third phase shifts to publication. Sector-specific research briefs. An annual India TR Landscape Study that becomes the authoritative reference document for the profession. Topical studies on AI in compensation, pay transparency, and skills-based pay. Each output feeds content, curriculum, and commercial conversations simultaneously.</div></div></div>
+<div class="arc-step"><div class="arc-num">4</div><div class="arc-body"><div class="arc-title">Extend to APAC</div><div class="arc-desc">India-first research naturally seeds an APAC intelligence capability. The same pipeline architecture, the same classification framework, extended to Southeast Asia, the Middle East, and other markets where WorldatWork has existing partnerships. By year three, WorldatWork India holds a longitudinal dataset on APAC TR trends that no competitor has built and that becomes a permanent competitive asset.</div></div></div>
+</div>
+</div>
+</div>
+
+<div id="pipeline" class="section">
+<div class="card" style="margin-bottom:20px;">
+<div class="card-title">How the Intelligence Pipeline Works</div>
+<p style="font-size:13.5px;color:var(--text-mid);line-height:1.75;margin-bottom:12px;">The pipeline below describes a proposed AI-augmented architecture for continuous TR market monitoring. Each agent handles one layer of the intelligence process, from raw signal collection through to verified, classified, synthesised outputs. The research lead's role is not to operate the pipeline but to interpret its outputs, apply judgment, and decide what gets published and how.</p>
+<p style="font-size:13.5px;color:var(--text-mid);line-height:1.75;">A critical design principle: AI operates only on publicly available data. Everything proprietary stays in closed, secured environments. The two-layer governance model is described in the final tab.</p>
+</div>
+<div id="stageRow" class="stage-row"></div>
+<div id="agentPanel" class="agent-card"></div>
+<div class="agent-nav">
+<button class="anav-btn" id="prevBtn" onclick="agentGo(-1)">Previous</button>
+<span class="anav-count" id="agentCount"></span>
+<button class="anav-btn" id="nextBtn" onclick="agentGo(1)">Next</button>
+</div>
+</div>
+
+<div id="report" class="section">
+<div class="card" style="margin-bottom:20px;">
+<div class="card-title">India TR Landscape: Five Priority Sectors</div>
+<p style="font-size:13.5px;color:var(--text-mid);line-height:1.75;">The five sectors below represent the highest opportunity based on TR complexity, AI adoption velocity, workforce scale, and compensation benchmarking demand. Each profile is built from secondary research across EY, Deloitte, NASSCOM, Aon, and other published sources as of early 2026. This is a baseline, not a primary study. It illustrates the kind of sector intelligence a systematic TR research function would produce continuously.</p>
+</div>
+<div class="industry-tabs">
+<button class="ind-tab active" onclick="showIndustry('tech')">Technology</button>
+<button class="ind-tab" onclick="showIndustry('fmcg')">FMCG</button>
+<button class="ind-tab" onclick="showIndustry('bfsi')">BFSI</button>
+<button class="ind-tab" onclick="showIndustry('mfg')">Manufacturing</button>
+<button class="ind-tab" onclick="showIndustry('health')">Healthcare</button>
+</div>
+
+<div id="tech" class="industry-panel active">
+<div class="ind-hero">
+<div class="ind-hero-left"><div class="ind-icon">💻</div><h2>Technology and IT Services</h2><p>India's largest formal employment sector. GCCs, product companies, IT services, BPM. The most TR-mature industry in India and the highest-penetration opportunity for WorldatWork certification and research.</p></div>
+<div class="ind-stat-row"><div class="ind-stat"><div class="ind-stat-num">20.5%</div><div class="ind-stat-label">Attrition 2025 (EY)</div></div><div class="ind-stat"><div class="ind-stat-num">60-65%</div><div class="ind-stat-label">AI Adoption (NASSCOM)</div></div><div class="ind-stat"><div class="ind-stat-num">6.8%</div><div class="ind-stat-label">Salary Growth 2026 (Aon)</div></div></div>
+</div>
+<div class="ind-grid">
+<div class="ind-block"><div class="ind-block-title">Current TR Practices</div><ul class="ind-list"><li><strong>Pay differentiation sharpening:</strong> High performers receiving 1.6 to 1.8x average performer payouts, moving away from uniform increment models</li><li><strong>LTI broadening:</strong> ESOP adoption at roughly 78% in listed tech; eligibility extending to individual contributors with AI and critical skills</li><li><strong>Emerging benefits:</strong> Unlimited sick leave, pet leave, burnout assessments, fitness memberships appearing at MNCs and large Indian firms</li><li><strong>Infant attrition response:</strong> Joining bonuses with 2-year clawback provisions introduced to counter early exits</li><li><strong>AI skills premium:</strong> Roles requiring AI skills listing 28% higher salaries than comparable non-AI roles (Lightcast)</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">AI in the HR Function</div><ul class="ind-list"><li><strong>Highest adoption:</strong> 60 to 65% active AI usage in HR workflows across the sector (NASSCOM 2024)</li><li><strong>Core use cases:</strong> AI-driven salary benchmarking, automated job descriptions, pay equity auditing, skills-gap analysis</li><li><strong>GCCs leading:</strong> Global Capability Centres showing most advanced AI-HR integration, attrition dropping to 12.6%</li><li><strong>Skills-based pay piloting:</strong> Moving away from tenure-based increments toward skill demonstration models at large IT firms</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">Attrition and Retention Dynamics</div><ul class="ind-list"><li>IT attrition declined from 19.3% in 2023 to 15.1% in 2024, stabilising at roughly 20.5% in 2025 per EY data</li><li>Stability now outranks salary as the primary retention driver amid economic uncertainty</li><li>Internal mobility and job rotation programs becoming primary retention levers at mid and large scale firms</li><li>Women representation declining at junior levels. Pay equity and inclusive TR design an emerging priority.</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">TR Maturity Assessment</div><ul class="ind-list"><li><span class="pill pill-teal">High</span> Compensation benchmarking sophistication</li><li><span class="pill pill-teal">High</span> Variable pay and LTI program design</li><li><span class="pill pill-gold">Medium</span> Pay equity and transparency readiness</li><li><span class="pill pill-gold">Medium</span> Skills-based compensation frameworks</li><li><span class="pill pill-red">Low</span> Formal TR certification penetration</li></ul></div>
+</div>
+<div class="opportunity-box"><div class="ind-block-title">Research and Certification Opportunity</div><ul class="ind-list"><li><strong>Priority sector.</strong> GCCs and MNC tech subsidiaries are prime CCP and GRP candidates. Their HR teams manage cross-border compensation with no India-specific certification backing.</li><li><strong>Research anchor:</strong> An annual India Tech Compensation Benchmarking Study would fill the gap between global surveys and India-specific reality. Strong conference content.</li><li><strong>Skills-based pay research:</strong> How Indian tech companies are designing and pricing skills-based compensation is globally relevant with India as one of the most advanced case studies.</li><li><strong>Certification fit:</strong> GRP for GCC HR teams managing APAC remuneration. CCP for compensation leads at mid-size Indian product companies building structure for the first time.</li></ul></div>
+</div>
+
+<div id="fmcg" class="industry-panel">
+<div class="ind-hero">
+<div class="ind-hero-left"><div class="ind-icon">🛒</div><h2>FMCG and Consumer Goods</h2><p>High workforce diversity, complex field-force compensation, significant regional pay variation, and a growing shift toward performance-linked incentives across sales and distribution networks.</p></div>
+<div class="ind-stat-row"><div class="ind-stat"><div class="ind-stat-num">18-22%</div><div class="ind-stat-label">Attrition 2025</div></div><div class="ind-stat"><div class="ind-stat-num">~30%</div><div class="ind-stat-label">AI Adoption (Deloitte)</div></div><div class="ind-stat"><div class="ind-stat-num">9.8%</div><div class="ind-stat-label">Avg Salary Growth 2025</div></div></div>
+</div>
+<div class="ind-grid">
+<div class="ind-block"><div class="ind-block-title">Current TR Practices</div><ul class="ind-list"><li><strong>Field force complexity:</strong> Sales incentive plans varying by zone, distributor tier, and SKU category. Among the most complex variable pay designs in India.</li><li><strong>Benefits landscape:</strong> HRA, LTA, and medical reimbursement still primary. Wellness benefits emerging only at top-tier MNCs.</li><li><strong>Increment patterns:</strong> 9.4 to 10.5% projected for FY2025. E-commerce adjacent FMCG roles leading at 10.5%.</li><li><strong>Geographic pay gaps:</strong> Significant variation across metro, Tier 1, Tier 2 cities. Most companies using informal benchmarks rather than structured geographic pay policy.</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">AI in the HR Function</div><ul class="ind-list"><li><strong>Adoption at 30%:</strong> Well behind tech and BFSI but growing, per Deloitte India 2025</li><li><strong>Key use cases:</strong> Demand forecasting for field workforce planning and AI-based distributor performance scoring linked to incentive payouts</li><li><strong>Compensation analytics gap:</strong> Most FMCG HR teams still working with Excel-based incentive models rather than automated benchmarking</li><li><strong>Certification gap:</strong> Very few FMCG HR leads hold formal compensation qualifications</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">Attrition and Retention Dynamics</div><ul class="ind-list"><li>Field sales attrition structurally high, often 30 to 40% annually at the distributor-facing level. Corporate attrition more contained at 18 to 22%.</li><li>Retention driven by brand prestige, learning reputation, and manager quality rather than compensation level alone</li><li>Companies offering benefits 15 to 20% above statutory minimums report 23% lower attrition</li><li>Non-monetary recognition increasingly important for retaining the mid-management layer</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">TR Maturity Assessment</div><ul class="ind-list"><li><span class="pill pill-teal">High</span> Sales incentive design complexity</li><li><span class="pill pill-gold">Medium</span> Corporate compensation benchmarking</li><li><span class="pill pill-red">Low</span> Geographic pay policy formalization</li><li><span class="pill pill-red">Low</span> AI-driven compensation analytics</li><li><span class="pill pill-red">Low</span> Formal TR certification penetration</li></ul></div>
+</div>
+<div class="opportunity-box"><div class="ind-block-title">Research and Certification Opportunity</div><ul class="ind-list"><li><strong>India FMCG Sales Compensation Study:</strong> Field-force incentive design in India is globally unique. A WorldatWork-branded study on India sales comp practices would be highly cited and commercially valuable.</li><li><strong>CSCP certification:</strong> The Certified Sales Compensation Professional is underutilised in India. FMCG HR leaders managing field-force incentives are the natural audience with no India-focused option currently.</li><li><strong>Geographic pay policy research:</strong> How Indian FMCG companies handle Tier 2 and Tier 3 city pay variation would fill a significant knowledge gap and drive event attendance from FMCG HR leaders.</li></ul></div>
+</div>
+
+<div id="bfsi" class="industry-panel">
+<div class="ind-hero">
+<div class="ind-hero-left"><div class="ind-icon">🏦</div><h2>Banking, Financial Services and Insurance</h2><p>Highest AI adoption rate. Highest attrition rate. Most complex regulatory compensation requirements. A sector where TR expertise is existentially important and most under-certified.</p></div>
+<div class="ind-stat-row"><div class="ind-stat"><div class="ind-stat-num">24%</div><div class="ind-stat-label">Attrition 2025 (EY)</div></div><div class="ind-stat"><div class="ind-stat-num">68%</div><div class="ind-stat-label">AI Adoption FY2024</div></div><div class="ind-stat"><div class="ind-stat-num">10.3%</div><div class="ind-stat-label">Salary Growth 2025 (EY)</div></div></div>
+</div>
+<div class="ind-grid">
+<div class="ind-block"><div class="ind-block-title">Current TR Practices</div><ul class="ind-list"><li><strong>Executive pay complexity:</strong> Median Nifty 200 CEO compensation at Rs 7 to 9 crore in 2025, with 45 to 50% in long-term incentives. Clawback provisions tightening, with 65% of BFSI firms implementing 2 to 3 year post-payout clawback periods.</li><li><strong>Variable pay rising:</strong> Now at 16.1% of fixed pay in 2025. Quarterly variable cycles gaining traction at 28% of organisations.</li><li><strong>ESG linkage:</strong> 35% of large BFSI organisations linking 5 to 15% of leadership variable pay to ESG metrics.</li><li><strong>Regulatory complexity:</strong> RBI, SEBI, and IRDAI guidelines all influencing compensation design.</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">AI in the HR Function</div><ul class="ind-list"><li><strong>Adoption at 68%:</strong> Highest among all Indian sectors in FY2024</li><li><strong>New role creation:</strong> AI-powered credit underwriting and customer analytics creating new job families requiring compensation design</li><li><strong>HR AI:</strong> Recruitment automation, merit planning support, and pay equity auditing through AI now standard at top private banks</li><li><strong>Scale pressure:</strong> Sector needs roughly 1.6 million skilled professionals over the next 2 to 3 years</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">Attrition and Retention Dynamics</div><ul class="ind-list"><li>Highest attrition of the five sectors at 24%, driven by sales, relationship management, and digital roles</li><li>Long-term incentives critical. Organisations extending LTI eligibility beyond leadership to digital roles showing measurably lower attrition.</li><li>Pay transparency becoming both a regulatory and talent concern simultaneously</li><li>Employees now using AI tools to benchmark their own pay against market data</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">TR Maturity Assessment</div><ul class="ind-list"><li><span class="pill pill-teal">High</span> Executive compensation sophistication</li><li><span class="pill pill-teal">High</span> Regulatory compliance frameworks</li><li><span class="pill pill-gold">Medium</span> AI-integrated HR compensation tools</li><li><span class="pill pill-red">Low</span> Mid-management LTI design</li><li><span class="pill pill-red">Low</span> Formal CECP and CCP certification penetration</li></ul></div>
+</div>
+<div class="opportunity-box"><div class="ind-block-title">Research and Certification Opportunity</div><ul class="ind-list"><li><strong>CECP is the priority certification:</strong> India's BFSI sector has the most complex executive compensation environment of any sector. Virtually no CECP holders exist in India. This is the largest single certification gap in the market.</li><li><strong>Pay transparency research:</strong> A WorldatWork India study on pay transparency readiness among Indian BFSI firms would be the most-cited TR research output of the year.</li><li><strong>ESG-linked compensation:</strong> How Indian BFSI organisations are designing ESG-linked variable pay is an emerging global topic with India at the frontier.</li></ul></div>
+</div>
+
+<div id="mfg" class="industry-panel">
+<div class="ind-hero">
+<div class="ind-hero-left"><div class="ind-icon">🏭</div><h2>Manufacturing and Industrial</h2><p>India's most stable sector by attrition. Lowest TR sophistication. Government PLI schemes driving rapid workforce expansion that TR frameworks have not yet caught up with.</p></div>
+<div class="ind-stat-row"><div class="ind-stat"><div class="ind-stat-num">13-14%</div><div class="ind-stat-label">Attrition 2025</div></div><div class="ind-stat"><div class="ind-stat-num">~25%</div><div class="ind-stat-label">AI Adoption (Deloitte)</div></div><div class="ind-stat"><div class="ind-stat-num">8.5%</div><div class="ind-stat-label">Salary Growth 2025</div></div></div>
+</div>
+<div class="ind-grid">
+<div class="ind-block"><div class="ind-block-title">Current TR Practices</div><ul class="ind-list"><li><strong>Lowest attrition:</strong> 13 to 14% with the strongest improvement trajectory, declining from 15.4% in 2023. Stability driven by capital-intensive operations and geographic concentration of skilled workers.</li><li><strong>Fixed-pay heavy:</strong> Variable pay remains low relative to services. New Labour Code implementation forcing wage structure redesign across manufacturers.</li><li><strong>Statutory-dominated benefits:</strong> PF, gratuity, ESI dominant. Wellness and flexible benefits almost absent outside large MNCs.</li><li><strong>Emerging skill premium:</strong> Automation, robotics, and digital manufacturing skills commanding a premium that most compensation frameworks are not yet structured to price.</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">AI in the HR Function</div><ul class="ind-list"><li><strong>Adoption at 25%:</strong> Among the lowest, but growing under PLI-driven expansion pressure</li><li><strong>Operational AI ahead of HR AI:</strong> AI well-established in quality control and supply chain, but not yet in compensation or HR decisions</li><li><strong>Legacy systems:</strong> Most mid-size Indian manufacturers running payroll on legacy systems. Compensation benchmarking done informally through industry associations.</li><li><strong>Labour Code compliance:</strong> New codes forcing digital payroll and compensation restructuring, creating urgent demand for TR expertise</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">Attrition and Retention Dynamics</div><ul class="ind-list"><li>Persistent 520 basis point gap between services attrition (19.2%) and manufacturing (14.0%) reflects structural differences in skill transferability and geographic mobility</li><li>Key retention levers are strong learning and development programs and clearly defined internal promotion pathways</li><li>PLI-scheme expansion in semiconductors, EVs, and electronics creating inter-sector poaching of skilled manufacturing talent</li><li>Women in manufacturing at critically low levels. Inclusive TR design becoming a priority for ESG-reporting large-caps.</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">TR Maturity Assessment</div><ul class="ind-list"><li><span class="pill pill-gold">Medium</span> Statutory compliance and payroll</li><li><span class="pill pill-red">Low</span> Compensation benchmarking formality</li><li><span class="pill pill-red">Low</span> Variable pay and incentive design</li><li><span class="pill pill-red">Low</span> AI-integrated HR tools</li><li><span class="pill pill-red">Low</span> Formal TR certification penetration</li></ul></div>
+</div>
+<div class="opportunity-box"><div class="ind-block-title">Research and Certification Opportunity</div><ul class="ind-list"><li><strong>Labour Code TR impact research:</strong> India's new Labour Codes are the most significant compensation policy event in a generation. A WorldatWork India brief on how manufacturers are restructuring wages would be widely downloaded with a strong media angle.</li><li><strong>CCP for manufacturing HR:</strong> Most manufacturing HR heads have no formal compensation education. CCP pitched through CII and FICCI manufacturing networks would open a completely untapped member acquisition channel.</li><li><strong>PLI sector skills premium study:</strong> How semiconductor, EV, and electronics manufacturers are pricing emerging technical skills is directly relevant to government policy discussions and highly shareable.</li></ul></div>
+</div>
+
+<div id="health" class="industry-panel">
+<div class="ind-hero">
+<div class="ind-hero-left"><div class="ind-icon">🏥</div><h2>Healthcare and Life Sciences</h2><p>Fastest AI adoption trajectory in India. Complex multi-tier workforce from clinical to administrative. Significant pay equity issues across genders and specialisations. High growth, improving retention.</p></div>
+<div class="ind-stat-row"><div class="ind-stat"><div class="ind-stat-num">13.3%</div><div class="ind-stat-label">Attrition 2024 (Deloitte)</div></div><div class="ind-stat"><div class="ind-stat-num">40%+</div><div class="ind-stat-label">AI Adoption (Deloitte)</div></div><div class="ind-stat"><div class="ind-stat-num">9.5%</div><div class="ind-stat-label">Salary Growth 2025</div></div></div>
+</div>
+<div class="ind-grid">
+<div class="ind-block"><div class="ind-block-title">Current TR Practices</div><ul class="ind-list"><li><strong>Multi-tier complexity:</strong> Clinical staff, administrative, tech, and para-medical each with entirely different compensation frameworks, often managed inconsistently within the same hospital system</li><li><strong>Specialist pay premium:</strong> Surgical specialties commanding significant premiums in oncology, cardiology, and neurology. No standardised India benchmarking framework exists.</li><li><strong>Retention benefits:</strong> Housing allowance, professional development sponsorship, and medical liability cover are key retention tools for clinical staff but rarely formalised into a structured TR package</li><li><strong>MedTech expansion:</strong> Hospital sector growing rapidly with global ambitions, creating demand for GRP-level cross-border compensation expertise</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">AI in the HR Function</div><ul class="ind-list"><li><strong>Adoption over 40%:</strong> Highest AI adoption of the five sectors, driven by IndiaAI Mission and Digital Personal Data Protection Act (Deloitte India 2025)</li><li><strong>Clinical AI creating new roles:</strong> AI-powered diagnostics and digital health records creating new job families requiring compensation design</li><li><strong>HR AI deployed:</strong> AI-driven scheduling, skills-based staffing allocation, and predictive attrition modeling now active at large private hospital groups</li><li><strong>Data governance complexity:</strong> DPDP Act making healthcare AI governance more complex. TR systems handling employee health data require careful design.</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">Attrition and Retention Dynamics</div><ul class="ind-list"><li>Attrition declined from 18% in 2023 to 13.3% in 2024, the strongest single-year improvement among the five sectors (Deloitte)</li><li>Clinical staff attrition driven by international migration to the Middle East and UK. Compensation frameworks not designed to compete with international offers.</li><li>Non-monetary retention: research publication opportunities, CME sponsorship, and flexible scheduling critical for specialist retention</li><li>Gender pay gap in clinical roles documented but rarely formally audited by Indian hospital systems</li></ul></div>
+<div class="ind-block"><div class="ind-block-title">TR Maturity Assessment</div><ul class="ind-list"><li><span class="pill pill-gold">Medium</span> Clinical specialist compensation design</li><li><span class="pill pill-gold">Medium</span> AI-integrated HR tools</li><li><span class="pill pill-red">Low</span> Formal compensation benchmarking</li><li><span class="pill pill-red">Low</span> Pay equity auditing</li><li><span class="pill pill-red">Low</span> TR certification penetration in HR teams</li></ul></div>
+</div>
+<div class="opportunity-box"><div class="ind-block-title">Research and Certification Opportunity</div><ul class="ind-list"><li><strong>India Healthcare Compensation Benchmarking Study:</strong> No authoritative benchmarking study exists for India's clinical and administrative workforce. WorldatWork India producing this would be the first. Every major hospital group's HR team would reference it.</li><li><strong>Pay equity in healthcare research:</strong> Gender pay gap research in Indian clinical settings connects to global pay transparency trends and India's evolving regulatory environment.</li><li><strong>GRP for MedTech HR:</strong> As Indian MedTech companies expand globally, their HR leaders need cross-border remuneration expertise. GRP is the natural certification and healthcare is an untapped member acquisition segment.</li></ul></div>
+</div>
+</div>
+
+<div id="outputs" class="section">
+
+<div class="card">
+<div class="card-title">The Full Research Architecture</div>
+<p style="font-size:13.5px;color:var(--text-mid);line-height:1.75;margin-bottom:18px;">The intelligence pipeline described in this document is one layer of a complete research function. It handles continuous secondary monitoring. But the work that produces defensible, publishable, WorldatWork-quality findings is primary research: designed, fielded, and analysed by the research lead. The two streams work together. Neither alone is sufficient.</p>
+
+<div class="arch-grid">
+<div style="background:var(--waw-navy);border-radius:8px;padding:18px 16px;">
+<div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--waw-sky);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.1);">Layer 1: Secondary Intelligence</div>
+<div style="font-size:12.5px;color:rgba(255,255,255,0.6);line-height:1.65;">Continuous monitoring of public signals across sectors, regulators, and competitors. The intelligence pipeline described in this document. Fast, systematic, always-on. Feeds trend identification and hypothesis generation for primary studies.</div>
+</div>
+<div style="background:var(--waw-blue);border-radius:8px;padding:18px 16px;">
+<div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:white;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.2);">Layer 2: Primary Research</div>
+<div style="font-size:12.5px;color:rgba(255,255,255,0.8);line-height:1.65;">Designed and fielded studies: quantitative surveys at scale, qualitative IDIs and focus groups, concept testing, member and learner studies. Rigorous methodology. Proper sampling. Statistically valid findings that stand up to scrutiny from India's CHRO community and global WorldatWork standards.</div>
+</div>
+<div style="background:var(--waw-teal);border-radius:8px;padding:18px 16px;">
+<div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--waw-navy);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(10,22,40,0.15);">Layer 3: Synthesis and Output</div>
+<div style="font-size:12.5px;color:rgba(10,22,40,0.75);line-height:1.65;">Where the two streams combine. Secondary signals provide context and trend direction. Primary findings provide proof. Triangulated together, they produce the holistic picture that goes into flagship publications, dashboards, conference content, and curriculum.</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Primary Research Methods in Practice</div>
+<p style="font-size:13.5px;color:var(--text-mid);line-height:1.75;margin-bottom:18px;">Secondary intelligence tells you what is happening in the market. Primary research tells you why, and with what confidence. The combination is what separates a monitoring function from a genuine research function. Below are the primary methods this architecture deploys and what each produces.</p>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:4px;">
+<div class="ind-block">
+<div class="ind-block-title">Quantitative Surveys</div>
+<ul class="ind-list">
+<li><strong>What they produce:</strong> Statistically representative findings on TR practices, priorities, and gaps across Indian industries. Benchmarkable data that members and CHROs trust because it is rigorous and India-specific.</li>
+<li><strong>Design approach:</strong> Structured questionnaires built around decision-relevant questions. Proper sampling across sectors, organisation sizes, and geographies. Fielded through WorldatWork India's member base or external panels depending on target population.</li>
+<li><strong>Example studies:</strong> Annual India TR Practices Survey. Pay transparency readiness study. AI adoption in compensation benchmarking. Learner experience and certification completion research.</li>
+</ul>
+</div>
+<div class="ind-block">
+<div class="ind-block-title">Qualitative Research</div>
+<ul class="ind-list">
+<li><strong>What it produces:</strong> Depth of understanding that surveys cannot capture. The reasoning behind decisions. Unarticulated needs. The language that HR practitioners actually use when describing TR challenges.</li>
+<li><strong>Methods used:</strong> In-depth interviews with CHROs, compensation heads, and TR practitioners. Focus groups across sectors. Expert panels feeding into report framing. Ethnographic observation of how TR decisions are actually made inside organisations.</li>
+<li><strong>Example studies:</strong> CHRO perspectives on pay transparency in India. What drives GCC HR leaders to seek TR certification. Barriers to skills-based pay adoption at Indian tech firms.</li>
+</ul>
+</div>
+<div class="ind-block">
+<div class="ind-block-title">Mixed Methods and Triangulation</div>
+<ul class="ind-list">
+<li><strong>Why it matters:</strong> When a secondary signal, a quantitative survey finding, and a qualitative interview all point to the same conclusion, that convergence is publishable research. Any one of the three alone is not. Triangulation is what gives WorldatWork India findings their credibility.</li>
+<li><strong>How it works:</strong> Secondary monitoring surfaces a trend. Qual exploration generates hypotheses. Quant survey validates at scale. Combined analysis produces a finding that is directionally confirmed, statistically robust, and contextually rich. That is the holistic picture.</li>
+</ul>
+</div>
+<div class="ind-block">
+<div class="ind-block-title">Member and Learner Studies</div>
+<ul class="ind-list">
+<li><strong>What they produce:</strong> Intelligence about WorldatWork India's own community. Who is enrolling, where, and why. What drives certification completion. What drives membership renewal. Where the value proposition lands and where it does not.</li>
+<li><strong>Design approach:</strong> Pulse surveys after each cohort. Annual member satisfaction study. Longitudinal tracking of learner journeys from enrollment through certification and career impact. All data stays within WorldatWork's closed research environment.</li>
+<li><strong>Why this matters:</strong> The research function does not only look outward. It also looks inward, providing the intelligence needed to improve WorldatWork India's own products and retention.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">What the Combined System Produces</div>
+<p style="font-size:13.5px;color:var(--text-mid);line-height:1.75;margin-bottom:20px;">Once the secondary intelligence layer and the primary research layer are running together, the outputs compound. Each study enriches the next. Each publication builds credibility for the one that follows. The output types below describe the full range of what this research architecture generates.</p>
+<div class="output-cards">
+<div class="output-card"><div class="output-card-icon">📖</div><div class="output-card-title">Annual India TR Landscape Study</div><div class="output-card-desc">The flagship. Combines secondary trend data with primary survey findings from Indian HR leaders across sectors. Triangulated, holistic, India-specific. Designed to become the authoritative reference for the profession and the anchor for the annual India conference.</div></div>
+<div class="output-card"><div class="output-card-icon">🎯</div><div class="output-card-title">Topical Research Papers</div><div class="output-card-desc">Focused primary studies on specific topics where India has a distinct story. AI in compensation. Pay transparency readiness. Skills-based pay design. ESG-linked variable pay. Each paper combines quant and qual findings, triangulated against secondary intelligence.</div></div>
+<div class="output-card"><div class="output-card-icon">📡</div><div class="output-card-title">Ongoing Intelligence Briefs</div><div class="output-card-desc">Short, structured summaries from the secondary monitoring layer. Trend signals, regulatory developments, competitor moves. Designed to be read quickly. Feed the editorial calendar and flag topics for deeper primary research.</div></div>
+<div class="output-card"><div class="output-card-icon">📊</div><div class="output-card-title">Sector Intelligence Reports</div><div class="output-card-desc">Deep-dive sector analyses combining secondary research with targeted primary interviews. TR maturity assessment, attrition dynamics, compensation benchmarking gaps. Serve as substantive content for industry-specific conversations.</div></div>
+<div class="output-card"><div class="output-card-icon">📈</div><div class="output-card-title">Interactive Dashboards</div><div class="output-card-desc">Visual outputs that make research consumable at a glance. Shareable HTML dashboards for external audiences. BI-connected operational dashboards for internal tracking. Both built from the same underlying research data, presented at different levels of depth.</div></div>
+<div class="output-card"><div class="output-card-icon">🧭</div><div class="output-card-title">Learner and Member Insights</div><div class="output-card-desc">Research into WorldatWork India's own community. Certification completion patterns. Membership value drivers. Career impact of credentials. These insights feed product decisions and close the loop between market intelligence and internal improvement.</div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">The APAC Extension</div>
+<p style="font-size:13.5px;color:var(--text-mid);line-height:1.75;margin-bottom:14px;">India-first research does not stay India-only for long. The same pipeline architecture, the same primary research framework, and the same output templates extend naturally to adjacent markets where WorldatWork already has partnerships or conference presence.</p>
+<p style="font-size:13.5px;color:var(--text-mid);line-height:1.75;margin-bottom:14px;">The GCC corridor is the first natural extension. India and the UAE share a significant talent flow, compensation comparison dynamic, and expatriate versus local hire pay equity conversation. Research that begins with India GCC compensation quickly becomes MENA-relevant.</p>
+<p style="font-size:13.5px;color:var(--text-mid);line-height:1.75;">Southeast Asia follows as a third phase. Singapore, Malaysia, and the Philippines share enough structural similarities with India's MNC-heavy employment base that India research frameworks translate with relatively minor adaptation. By the time the function reaches this stage, WorldatWork India holds a longitudinal dataset on APAC TR trends built from both secondary monitoring and primary research waves, compounding in value each year.</p>
+</div>
+</div>
+
+<div id="governance" class="section">
+<div class="card">
+<div class="card-title">How AI Fits Into Research</div>
+<p style="font-size:13.5px;color:var(--text-mid);line-height:1.75;margin-bottom:16px;">AI does not replace the research function. It handles the mechanical layer of secondary intelligence so the research lead can focus entirely on primary study design, analysis, interpretation, and the translation of findings into decisions that organisations will actually act on.</p>
+<p style="font-size:13.5px;color:var(--text-mid);line-height:1.75;margin-bottom:16px;">The distinction matters practically. AI can scan thousands of news sources and classify them by TR topic in the time it would take a researcher to read ten. AI cannot design a survey instrument, conduct an IDI, interpret a pattern across qualitative transcripts, or decide which finding is most important for the current commercial agenda. That requires judgment, domain knowledge, and context. That is the researcher's job.</p>
+<p style="font-size:13.5px;color:var(--text-mid);line-height:1.75;">Used well, AI turns a lean research function into something that punches significantly above its headcount on the secondary layer, freeing the research lead to spend more time on the primary work that produces the most defensible and publishable findings.</p>
+<div class="principle-grid">
+<div class="principle-box"><div class="principle-label">AI does this well</div><div class="principle-text">Continuous monitoring of hundreds of public sources. First-pass classification of signals against a defined framework. Trend quantification across large text datasets. First-draft summarisation of competitive intelligence. Generating structured report templates from defined inputs. Flagging threshold breaches in real time.</div></div>
+<div class="principle-box dark"><div class="principle-label">Human judgment does this</div><div class="principle-text">Designing primary research instruments. Conducting qualitative interviews and interpreting transcripts. Deciding which secondary signals warrant a primary study. Framing findings for different audiences. Building trust with the member community. All final editorial and analytical decisions before any output is published.</div></div>
+<div class="principle-box"><div class="principle-label">On confidentiality</div><div class="principle-text">There is a hard line between public and proprietary data. Public data, news, regulatory filings, competitor content, and industry reports can be processed through any AI tool. Member survey responses, unpublished research findings, learner data, and certification records never enter any external AI model. This is a member trust question and the answer is non-negotiable.</div></div>
+<div class="principle-box dark"><div class="principle-label">The two-layer model</div><div class="principle-text">Open layer: AI processes public signals to produce secondary market intelligence. Closed layer: internal analytics tools process primary research and proprietary data in secured environments only. The two layers never mix. Every output is clearly labelled by which layer it came from and what methods produced it.</div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Delivering Findings: Output Formats</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px;">
+<div class="ind-block">
+<div class="ind-block-title">Shareable HTML Dashboards</div>
+<ul class="ind-list">
+<li>Built for zero-infrastructure sharing. Opens in any browser with one click. No login, no software, no IT ticket required.</li>
+<li>Suitable for external audiences: members, corporate partners, conference attendees. Brings research findings to life visually without requiring the reader to be inside any WorldatWork system.</li>
+<li>The interactive format shown in this document is one example of what this looks like in practice.</li>
+</ul>
+</div>
+<div class="ind-block">
+<div class="ind-block-title">Internal Analytics Dashboards</div>
+<ul class="ind-list">
+<li>Built in Power BI or equivalent on secured internal environments. Connected to WorldatWork's own data: learner records, member satisfaction scores, certification enrollment trends.</li>
+<li>Access-controlled and not shareable externally. Designed for operational decision-making rather than publication or external communication.</li>
+<li>Updated as new primary research waves complete. Builds a longitudinal picture over time.</li>
+</ul>
+</div>
+<div class="ind-block">
+<div class="ind-block-title">Publication-Grade Reports</div>
+<ul class="ind-list">
+<li>Designed in WorldatWork brand templates. Available as downloadable PDF and navigable interactive HTML for web publication.</li>
+<li>Each report carries clear methodological transparency: what was measured, how, from whom, with what confidence. This rigour is what separates WorldatWork research from commentary.</li>
+<li>Designed to be cited by other researchers, referenced by CHROs, and covered by trade media.</li>
+</ul>
+</div>
+<div class="ind-block">
+<div class="ind-block-title">Editorial and Conference Content</div>
+<ul class="ind-list">
+<li>Research feeds Workspan Daily through structured article hooks: headline, opening framing, key data points, and practitioner implication. Editorial team develops from there.</li>
+<li>Conference sessions anchored in primary research findings. Every panel, workshop, and keynote has a data story behind it drawn from the India research programme.</li>
+<li>The research lead does not write the editorial content. The research lead ensures the editorial team always has something worth writing about.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+<div class="footer-stripe"></div>
+<div class="footer">Prepared by Sathiya Narayanan for WorldatWork India | May 2026 | Secondary Research Compilation</div>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showIndustry(id){
+  document.querySelectorAll('.industry-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ind-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+const agents=[
+{id:1,icon:'🔭',label:'Scanner',tag:'Agent 1',name:'The Scanner: Market Signal Collector',analogy:'Like a radar system watching the horizon. Monitors hundreds of sources across Indian industries, HR publications, regulatory bodies, and competitor platforms continuously, capturing every relevant signal before it becomes mainstream news.',col1_what:'Collects TR signals from India\'s public landscape',col1_how:'Scrapes NASSCOM, NHRDN, CII, Mercer India, Aon, EY, Deloitte publications. Monitors Ministry of Labour notifications. Tracks job postings for compensation signals. Reads CHRO community content on professional networks.',col2_what:'Monitors competitor certification and content activity',col2_how:'Tracks course launches, certifications, events, and publications from competing professional bodies. Logs every new offering, price change, partnership announcement, and speaker event. Produces a structured competitor activity log updated each cycle.',flow:['Source list','Fetch content','Extract signals','Deduplicate','Raw signal set'],fa:2,color:'#1155a5'},
+{id:2,icon:'✅',label:'Verifier',tag:'Agent 2',name:'The Verifier: Source Quality Checker',analogy:'Like a fact-checker at a financial publication. Every data point that enters the pipeline is verified against the original source before any analysis begins. Unverified signals are quarantined, not deleted.',col1_what:'Confirms every source is real and accessible',col1_how:'Re-fetches each URL. Checks publication date, author credentials, and institutional affiliation. If a source has been taken down, checks archive services. Marks a confidence level for every verified item.',col2_what:'Flags suspected PR or paid content',col2_how:'Detects patterns of coordinated publication, such as multiple outlets citing the same sponsored research within 48 hours. Tags these as PR-sourced and reduces their weight in trend analysis so they do not skew the intelligence picture.',flow:['Raw signals','Re-fetch URL','Archive check','Flag suspect','Verified set'],fa:3,color:'#059669'},
+{id:3,icon:'🏷️',label:'Classifier',tag:'Agent 3',name:'The Classifier: TR Topic Tagger',analogy:'Like a specialist librarian who understands exactly where every piece of knowledge belongs in the WorldatWork Total Rewards Model. Every signal is tagged by topic, sector, geography, and certification relevance.',col1_what:'Tags every signal against the TR Model framework',col1_how:'Maps each signal to the five TR pillars: Compensation, Benefits, Well-being, Careers, Recognition. Also tags by sector, by geography (India / APAC / Global), and by certification relevance (CCP / GRP / CBP / CSCP / CECP).',col2_what:'Scores each signal\'s relevance to the India research agenda',col2_how:'High score signals are directly relevant to a certification gap or commercial intelligence need. Medium score signals are relevant to content or curriculum planning. Low score signals are general market noise. Only High and Medium signals proceed to analysis.',flow:['Verified set','TR pillar tag','Sector tag','Relevance score','Tagged set'],fa:3,color:'#d97706'},
+{id:4,icon:'📊',label:'Analyst',tag:'Agent 4',name:'The Analyst: Trend Quantifier',analogy:'Like an economist who converts news into numbers. Takes the classified signal set and produces structured metrics that a senior leader would trust as data, not just opinion.',col1_what:'Calculates share of voice across TR topics and geographies',col1_how:'Of all India TR content published this month, what percentage covers compensation versus benefits versus well-being? Which sector generated the most TR-relevant content? Which topic grew fastest quarter on quarter? These numbers feed directly into intelligence reports.',col2_what:'Tracks competitor content velocity and positioning gaps',col2_how:'Measures how much content competing professional bodies are producing versus WorldatWork India on specific topics. Where competitors are loud and WorldatWork is quiet, those are research and content opportunities. Surfaces as a monthly gap report.',flow:['Tagged set','Count by category','Trend vs prior','Competitor gap','metrics.json'],fa:3,color:'#dc2626'},
+{id:5,icon:'💡',label:'Synthesizer',tag:'Agent 5',name:'The Synthesizer: Insight Extractor',analogy:'Like a strategy consultant who reads everything and distils it to the things that actually matter. Takes all the numbers and classified signals and produces a structured insight layer.',col1_what:'Produces five core narratives from the monthly signal set',col1_how:'For each narrative: what is the trend, how fast is it moving, what is the strongest evidence, and what action does it suggest. The research lead then decides which narratives are worth publishing, how to frame them, and what additional primary research they might anchor.',col2_what:'Identifies APAC-specific patterns distinct from global TR trends',col2_how:'Flags when India or APAC data diverges significantly from global research findings. These divergences are the most valuable research outputs. Only a local intelligence system can surface them consistently, and they become uniquely India-specific content assets.',flow:['Metrics','5 narratives','3 risks','APAC divergences','Insight brief'],fa:2,color:'#7c3aed'},
+{id:6,icon:'📈',label:'Dashboard',tag:'Agent 6',name:'The Dashboard Builder: Visual Output Layer',analogy:'Like a designer who knows that a well-constructed chart communicates in seconds what a paragraph takes minutes to read. Converts the insight layer into interactive, shareable visual outputs.',col1_what:'Generates shareable HTML intelligence dashboards',col1_how:'Monthly TR Pulse dashboard: topic share of voice, sector attrition tracker, competitor activity heatmap, regulatory alert log. Opens in any browser with one click. No login, no software, no IT infrastructure required.',col2_what:'Feeds internal BI tools for operational tracking',col2_how:'Learner trends, certification enrollment by sector, member satisfaction indicators connect to internal data in a secured BI environment. Accessible only within the organisation. Clearly separate from the shareable public intelligence layer.',flow:['Insight brief','Select chart types','Build HTML output','Build BI view','Two outputs ready'],fa:3,color:'#0891b2'},
+{id:7,icon:'📝',label:'Writer',tag:'Agent 7',name:'The Writer: Research Report Drafter',analogy:'Like an editor who knows exactly what different audiences need from the same underlying data. Produces multiple output formats from the same source material, each calibrated to its reader.',col1_what:'Drafts the monthly TR Intelligence Brief',col1_how:'A structured brief covering key signals, one sector spotlight, one regulatory development, one competitive movement, and one research opportunity identified. Designed for quick reading by senior leadership. The research lead reviews and approves before any distribution.',col2_what:'Produces research hooks for editorial use',col2_how:'For each core narrative, a structured article hook: headline, opening framing, key data points, and practitioner implication. The editorial team decides what to develop further. Research feeds editorial without replacing editorial judgment.',flow:['Insights and metrics','Draft brief','Draft article hooks','Research lead review','Approved outputs'],fa:4,color:'#be185d'},
+{id:8,icon:'🚨',label:'Monitor',tag:'Agent 8',name:'The Monitor: Alert and Archive System',analogy:'Like a smoke detector with a long memory. Runs continuously in the background, watching for threshold breaches, storing every cycle\'s data in a growing archive, and sending an alert if something significant changes.',col1_what:'Fires real-time alerts for high-priority signals',col1_how:'Triggers if a major India TR regulation is announced, a competitor launches a significant new India offering, a major employer announces a notable compensation policy change, or a tracked metric moves beyond a defined threshold. Alert goes out immediately rather than waiting for the next scheduled report.',col2_what:'Builds the longitudinal TR data archive',col2_how:'Every cycle appends to a master data file. After twelve months, the system holds its own proprietary longitudinal dataset on India TR trends. After two years, that dataset is something no competitor or consulting firm has built for this market and it becomes the foundation of the annual India TR Landscape Study.',flow:['Cycle outputs','Check thresholds','Append archive','Export data','Send alerts'],fa:3,color:'#b45309'}
+];
+const COLORS={'#1155a5':{bg:'#dbeafe',text:'#1e3a8a',dot:'#1155a5'},'#059669':{bg:'#d1fae5',text:'#065f46',dot:'#059669'},'#d97706':{bg:'#fef3c7',text:'#78350f',dot:'#d97706'},'#dc2626':{bg:'#fee2e2',text:'#7f1d1d',dot:'#dc2626'},'#7c3aed':{bg:'#ede9fe',text:'#3b0764',dot:'#7c3aed'},'#0891b2':{bg:'#cffafe',text:'#164e63',dot:'#0891b2'},'#be185d':{bg:'#fce7f3',text:'#500724',dot:'#be185d'},'#b45309':{bg:'#fef3c7',text:'#451a03',dot:'#b45309'}};
+let cur=0;
+function renderAgent(){
+  const a=agents[cur];const c=COLORS[a.color];
+  document.getElementById('stageRow').innerHTML=agents.map((ag,i)=>`<div class="stage-btn${i===cur?' active':''}" onclick="agentJump(${i})"><div class="si">${ag.icon}</div><div class="sl">${ag.label}</div></div>`).join('');
+  const flowHtml=a.flow.map((f,i)=>{const act=i===a.fa;return`<span class="fn" style="background:${act?c.bg:'#f4f7fb'};color:${act?c.text:'#8a9ab5'};${act?'font-weight:600;outline:1.5px solid '+c.dot+';':'border:1px solid #d0dced;'}">${f}</span>${i<a.flow.length-1?'<span class="fa">to</span>':''}`}).join('');
+  document.getElementById('agentPanel').innerHTML=`<div class="agent-top"><span class="agent-tag" style="background:${c.bg};color:${c.text}">${a.tag}</span><h2>${a.name}</h2><p class="agent-analogy">${a.analogy}</p></div><div class="agent-body"><div class="agent-col"><h3>What it does</h3><div class="afact"><div class="adot" style="background:${c.dot}"></div><div class="atext"><strong>${a.col1_what}</strong></div></div><div class="afact"><div class="adot" style="background:${c.dot};opacity:.35"></div><div class="atext">${a.col1_how}</div></div></div><div class="agent-col"><h3>How it serves the research agenda</h3><div class="afact"><div class="adot" style="background:${c.dot}"></div><div class="atext"><strong>${a.col2_what}</strong></div></div><div class="afact"><div class="adot" style="background:${c.dot};opacity:.35"></div><div class="atext">${a.col2_how}</div></div></div></div><div class="flow-bar">${flowHtml}</div>`;
+  document.getElementById('agentCount').textContent=`${cur+1} of ${agents.length}`;
+  document.getElementById('prevBtn').disabled=cur===0;
+  document.getElementById('nextBtn').disabled=cur===agents.length-1;
+}
+function agentJump(i){cur=i;renderAgent();}
+function agentGo(d){cur=Math.max(0,Math.min(agents.length-1,cur+d));renderAgent();}
+renderAgent();
+</script>
+</body>
+</html>
